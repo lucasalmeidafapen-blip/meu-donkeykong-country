@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 
@@ -28,53 +29,37 @@
         }
 
         #game {
-    width: 100%;
-    height: 100%;
-}
-        /* AUMENTAR JOGO NO IPHONE - SAFARI */
-@supports (-webkit-touch-callout: none) {
-    @media screen and (max-width: 699px) and (orientation: landscape) {
-
-        #game {
-            width: 100vw;
-            height: 100dvh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
+            width: 100%;
+            height: 100%;
         }
 
-        #game canvas {
-            width: auto !important;
-            height: auto !important;
-            max-width: 100vw !important;
-            max-height: 85dvh !important;
-            aspect-ratio: 4 / 3;
-            object-fit: contain;
+        /* AJUSTE EXCLUSIVO PARA SAFARI NO IPHONE */
+        @supports (-webkit-touch-callout: none) {
+            @media screen and (max-width: 699px)
+                   and (orientation: landscape) {
+
+                #game {
+                    width: 100vw;
+                    height: 100dvh;
+                }
+
+                #game canvas {
+                    width: auto !important;
+                    height: auto !important;
+                    max-width: 100vw !important;
+                    max-height: 85dvh !important;
+                    aspect-ratio: 4 / 3;
+                    object-fit: contain;
+                }
+            }
         }
 
-#start-screen {
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 9999;
-
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-
-    background: #111;
-    text-align: center;
-
-    cursor: pointer;
-    user-select: none;
-    -webkit-user-select: none;
-}
-
+        /* TELA INICIAL */
         #start-screen {
             position: fixed;
             inset: 0;
+            width: 100%;
+            height: 100%;
             z-index: 9999;
 
             display: flex;
@@ -104,16 +89,12 @@
 
         #start-button {
             padding: 16px 30px;
-
             border: 2px solid #fff;
             border-radius: 10px;
-
             background: #222;
             color: #fff;
-
             font-size: 18px;
             font-weight: bold;
-
             cursor: pointer;
         }
 
@@ -129,119 +110,57 @@
 
 <body>
 
-    <!-- Tela que exige uma interação do usuário -->
     <div id="start-screen">
-
         <h1>🎮SELECT STM</h1>
 
-        <p>
-            Toque para iniciar o jogo
-        </p>
+        <p>Toque para iniciar o jogo</p>
 
         <div id="start-button">
             ▶ TOCAR PARA JOGAR
         </div>
-
     </div>
 
-
-    <!-- Área onde o EmulatorJS será carregado -->
     <div id="game"></div>
 
-
     <script>
-
-        /*
-         * CONFIGURAÇÃO DO EMULATORJS
-         */
-
         EJS_player = "#game";
-
-        // Super Nintendo
         EJS_core = "snes";
-
-        // ROM
         EJS_gameUrl = "roms/game.sfc";
-
-        // Nome do jogo
         EJS_gameName = "SNES Game";
 
-        // CDN oficial do EmulatorJS
         EJS_pathtodata =
             "https://cdn.emulatorjs.org/stable/data/";
 
-        /*
-         * IMPORTANTE:
-         * Não iniciar automaticamente.
-         * O usuário primeiro toca no botão.
-         */
         EJS_startOnLoaded = false;
-
-        // Interface para dispositivos móveis
         EJS_browserMode = "mobile";
-
-        // Controles SNES
         EJS_controlScheme = "snes";
-
     </script>
-
 
     <script src="https://cdn.emulatorjs.org/stable/data/loader.js"></script>
 
-
     <script>
-
-        /*
-         * Quando o usuário tocar,
-         * escondemos a tela inicial e iniciamos o jogo.
-         */
-
         const startScreen =
             document.getElementById("start-screen");
 
-        const startButton =
-            document.getElementById("start-button");
-
-
         function startGame() {
-
             startScreen.classList.add("hidden");
-
-            /*
-             * O loader do EmulatorJS já foi carregado.
-             * A interação do usuário permite que o navegador
-             * libere a inicialização.
-             */
 
             if (typeof EJS_start === "function") {
                 EJS_start();
             }
-
         }
 
-
-        startScreen.addEventListener(
-            "click",
-            startGame
-        );
-
+        startScreen.addEventListener("click", startGame);
 
         startScreen.addEventListener(
             "touchend",
             function (event) {
-
                 event.preventDefault();
-
                 startGame();
-
             },
-            {
-                passive: false
-            }
+            { passive: false }
         );
-
     </script>
 
 </body>
-
 </html>
